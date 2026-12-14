@@ -79,7 +79,7 @@ const Header = ({ handleDrawerOpen, layout = 'landing', ...others }) => {
                 <Logo reverse to="/" />
               </Typography>
               <Chip
-                label={process.env.REACT_APP_VERSION}
+                label={import.meta.env.VITE_APP_VERSION}
                 variant="outlined"
                 size="small"
                 color="secondary"

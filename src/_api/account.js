@@ -1,5 +1,5 @@
 // third-party
-import jwt from 'jsonwebtoken';
+import { SignJWT, jwtVerify } from 'jose';
 
 // project imports
 import services from 'utils/mockAdapter';
@@ -7,10 +7,18 @@ import { JWT_API } from 'config';
 import users from 'data/account';
 
 // constant
-const JWT_SECRET = JWT_API.secret;
+const JWT_SECRET = new TextEncoder().encode(JWT_API.secret);
 const JWT_EXPIRES_TIME = JWT_API.timeout;
 
 const delay = (timeout) => new Promise((res) => setTimeout(res, timeout));
+
+const signToken = async (payload) =>
+  new SignJWT(payload).setProtectedHeader({ alg: 'HS256' }).setExpirationTime(JWT_EXPIRES_TIME).sign(JWT_SECRET);
+
+const verifyToken = async (token) => {
+  const { payload } = await jwtVerify(token, JWT_SECRET);
+  return payload;
+};
 
 // ==============================|| MOCK SERVICES - JWT ACCOUNT ||============================== //
 
@@ -37,7 +45,7 @@ services.onPost('/api/account/login').reply(async (request) => {
       return [400, { message: 'Invalid Password' }];
     }
 
-    const serviceToken = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_TIME });
+    const serviceToken = await signToken({ userId: user.id });
 
     return [
       200,
@@ -84,7 +92,7 @@ services.onPost('/api/account/register').reply(async (request) => {
   }
 });
 
-services.onGet('/api/account/me').reply((request) => {
+services.onGet('/api/account/me').reply(async (request) => {
   try {
     const { Authorization } = request.headers;
 
@@ -100,7 +108,7 @@ services.onGet('/api/account/me').reply((request) => {
     }
 
     const serviceToken = Authorization.toString();
-    const jwData = jwt.verify(serviceToken, JWT_SECRET);
+    const jwData = await verifyToken(serviceToken);
     const { userId } = jwData;
     const user = newUsers.find((_user) => _user.id === userId);
 
