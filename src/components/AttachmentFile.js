@@ -8,7 +8,7 @@ import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Close';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import { GridRowModes, DataGrid, GridToolbarContainer, GridActionsCellItem, GridRowEditStopReasons } from '@mui/x-data-grid';
-import { randomTraderName, randomId, randomArrayItem } from '@mui/x-data-grid-generator';
+import { randomId } from 'utils/randomId';
 import { Card, CardHeader } from '@mui/material';
 import { MuiFileInput } from 'mui-file-input';
 
