@@ -1,7 +1,12 @@
 // material-ui
 import { alpha, styled } from '@mui/material/styles';
 import { Collapse, SvgIcon } from '@mui/material';
-import { treeItemClasses, TreeItem, TreeView } from '@mui/lab';
+import { TreeItem, TreeView } from '@mui/lab';
+
+const treeItemClasses = {
+  iconContainer: 'MuiTreeItem-iconContainer',
+  group: 'MuiTreeItem-group'
+};
 
 // third-party
 import { useSpring, animated } from 'react-spring';

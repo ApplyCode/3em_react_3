@@ -3,7 +3,13 @@ import PropTypes from 'prop-types';
 // material-ui
 import { styled } from '@mui/material/styles';
 import { Box, Typography } from '@mui/material';
-import { treeItemClasses, TreeView, TreeItem } from '@mui/lab';
+import { TreeView, TreeItem } from '@mui/lab';
+
+const treeItemClasses = {
+  content: 'MuiTreeItem-content',
+  label: 'MuiTreeItem-label',
+  group: 'MuiTreeItem-group'
+};
 
 // project import
 import MainCard from 'components/MainCard';
