@@ -9,10 +9,13 @@ npm install --legacy-peer-deps
 npm start
 ```
 
+App runs on Vite at `http://127.0.0.1:4179`.
+
 ```bash
 npm run build
+npm run preview
 ```
 
 ## Security
 
-Dependency alerts were reduced by upgrading packages, removing unused vulnerable SDKs (Firebase / Cognito / Auth0 / draft editors / data-grid-generator), and npm `overrides` for transitive CVEs. Remaining `npm audit` findings are Create React App toolchain / browser-crypto polyfill items that require migrating off `react-scripts` to clear fully.
+The app was migrated from Create React App (`react-scripts`) to Vite to clear remaining Dependabot / `npm audit` findings from the CRA toolchain and Node polyfills. `npm audit` should report **0 vulnerabilities**.
